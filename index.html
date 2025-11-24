@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Putri Amelia & Muhammad Rizki</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="overlay"></div>
+        <div class="hero-content fade-in">
+            <h1>Putri Amelia & Muhammad Rizki</h1>
+            <p>Dengan penuh kebahagiaan kami mengundang Anda</p>
+            <h2>12 Desember 2025</h2>
+
+        </div>
+    </section>
+
+    <!-- Mempelai -->
+    <section class="section fade-in" id="mempelai">
+        <h2>Mempelai</h2>
+        <div class="mempelai-box">
+            <div class="card zoom-in">
+                <img src="foto6.JPG" class="foto-mempelai">
+                <h3>Putri Amelia</h3>
+                <p>Putri dari Bapak Ahmad & Ibu Siti</p>
+            </div>
+            <div class="card zoom-in">
+                <img src="foto5.JPG" class="foto-mempelai">
+                <h3>Muhammad Rizki</h3>
+                <p>Putra dari Bapak Suwandi & Ibu Wati</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="section fade-in" id="countdown">
+        <h2>Menuju Hari Bahagia</h2>
+        <div class="countdown-box">
+            <div><span id="days">00</span><small>Day</small></div>
+            <div><span id="hours">00</span><small>Hours</small></div>
+            <div><span id="minutes">00</span><small>Minutes</small></div>
+            <div><span id="seconds">00</span><small>second</small></div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section class="section fade-in" id="galeri">
+        <h2>Galeri Prewedding</h2>
+        <div class="gallery">
+            <img src="foto1.jpg">
+            <img src="foto2.jpg">
+            <img src="foto3.jpg">
+            <img src="foto4.jpg">
+        </div>
+    </section>
+
+    <!-- Acara -->
+    <section class="section fade-in" id="acara">
+        <h2>Waktu & Tempat</h2>
+
+        <div class="acara-box zoom-in">
+            <h3>Akad Nikah</h3>
+            <p>Sabtu, 12 Desember 2025<br>08:00 WIB</p>
+
+            <h3>Resepsi</h3>
+            <p>Sabtu, 12 Desember 2025<br>11:00 – 14:00 WIB</p>
+
+            <p class="alamat">Gedung Graha Cinta, Jakarta Selatan</p>
+
+            <a class="btn" href="https://www.google.com/maps?q=-7.113981,109.963400" target="_blank">
+                Buka Google Maps
+            </a>
+        </div>
+
+        <div class="maps-box fade-in">
+            <iframe 
+                width="100%" 
+                height="330"
+                style="border:0;border-radius:15px;"
+                loading="lazy"
+                allowfullscreen
+                src="https://maps.google.com/maps?q=-7.113981,109.963400&z=15&output=embed">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="section fade-in" id="rsvp">
+        <h2>RSVP Kehadiran</h2>
+        <form class="rsvp-form">
+            <input type="text" placeholder="Nama" required>
+            <input type="text" placeholder="Jumlah Tamu" required>
+            <select required>
+                <option value="">Konfirmasi</option>
+                <option>Hadir</option>
+                <option>Tidak Hadir</option>
+            </select>
+            <button type="submit" class="btn">Kirim</button>
+        </form>
+    </section>
+
+    <!-- Buku Tamu -->
+    <section class="section fade-in" id="buku-tamu">
+        <h2>Buku Tamu</h2>
+        <form class="guestbook">
+            <input type="text" id="nama" placeholder="Nama" required>
+            <textarea id="pesan" placeholder="Ucapan" required></textarea>
+            <button type="button" class="btn" onclick="addGuest()">Kirim Ucapan</button>
+        </form>
+        <div id="guest-list"></div>
+    </section>
+
+    <section class="section fade-in" id="penutup">
+        <p>Terima kasih atas doa dan restunya.</p>
+    </section>
+
+<script>
+    
+
+    // Countdown
+    const target = new Date("Dec 12, 2025 08:00:00").getTime();
+    setInterval(() => {
+        const now = new Date().getTime();
+        const diff = target - now;
+        document.getElementById("days").innerText = Math.floor(diff / (1000*60*60*24));
+        document.getElementById("hours").innerText = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+        document.getElementById("minutes").innerText = Math.floor((diff % (1000*60*60)) / (1000*60));
+        document.getElementById("seconds").innerText = Math.floor((diff % (1000*60)) / 1000);
+    }, 1000);
+
+    // Efek scroll
+    const elements = document.querySelectorAll(".fade-in, .zoom-in");
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+    });
+    elements.forEach(el => obs.observe(el));
+
+    // Efek bunga jatuh
+    function createFlower() {
+        const f = document.createElement("div");
+        f.classList.add("flower");
+        f.style.left = Math.random()*100 + "vw";
+        f.style.animationDuration = 4 + Math.random()*4 + "s";
+        document.getElementById("flowers").appendChild(f);
+        setTimeout(()=>f.remove(),8000);
+    }
+    setInterval(createFlower, 350);
+
+    // Buku tamu
+    function addGuest() {
+        const nama = document.getElementById("nama").value;
+        const pesan = document.getElementById("pesan").value;
+        if(!nama || !pesan) return;
+        const box = document.createElement("div");
+        box.className = "guest";
+        box.innerHTML = `<h4>${nama}</h4><p>${pesan}</p>`;
+        document.getElementById("guest-list").appendChild(box);
+        document.getElementById("nama").value = "";
+        document.getElementById("pesan").value = "";
+    }
+</script>
+
+</body>
+</html>
